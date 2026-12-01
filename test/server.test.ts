@@ -10,10 +10,13 @@ const chatReply = () =>
   );
 
 describe("MCP server", () => {
-  it("exposes the five tools", async () => {
+  it("exposes the inference and payment tools", async () => {
     const client = await connect(testConfig(), stubFetch({}).fetch);
     const { tools } = await client.listTools();
-    expect(tools.map((t) => t.name).sort()).toEqual(["chat", "get_balance", "get_tee_receipt", "get_usage", "list_models"]);
+    expect(tools.map((t) => t.name).sort()).toEqual([
+      "chat", "escrow_open", "escrow_update", "get_balance", "get_tee_receipt", "get_usage", "list_models", "list_payments", "pay",
+      "recurring_create", "recurring_update", "trust_check",
+    ]);
   });
 
   it("list_models calls the public endpoint without a key", async () => {

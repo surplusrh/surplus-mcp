@@ -91,6 +91,11 @@ export class SurplusClient {
     return this.request("GET", `/tee/receipts/${encodeURIComponent(id)}`);
   }
 
+  /** Agent payments under /pay (Surplus docs/agent-payments-plan.md). `auth: false` for the public trust check. */
+  pay<T = Record<string, unknown>>(method: "GET" | "POST", path: string, body?: unknown, auth = true): Promise<T> {
+    return this.request<T>(method, `/pay${path}`, { body: method === "POST" ? (body ?? {}) : undefined, auth });
+  }
+
   private async request<T>(method: string, path: string, opts: RequestOpts = {}): Promise<T> {
     return (await this.requestWithHeaders<T>(method, path, opts)).body;
   }

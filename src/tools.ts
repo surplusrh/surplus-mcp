@@ -3,6 +3,7 @@ import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
 import { z } from "zod";
 import { SurplusError, type ChatMessage, type SurplusClient } from "./client.js";
 import { filterModels, formatChatFooter, formatModels } from "./format.js";
+import { registerPayTools } from "./payTools.js";
 
 const MAX_PROMPT_CHARS = 400_000;
 const USAGE_MAX = 100;
@@ -11,7 +12,7 @@ const text = (t: string): CallToolResult => ({ content: [{ type: "text", text: t
 const json = (v: unknown): CallToolResult => text(JSON.stringify(v, null, 2));
 
 /** Turns any thrown error into a tool error the model can read, instead of crashing the server. */
-async function guarded(run: () => Promise<CallToolResult>): Promise<CallToolResult> {
+export async function guarded(run: () => Promise<CallToolResult>): Promise<CallToolResult> {
   try {
     return await run();
   } catch (err) {
@@ -100,6 +101,8 @@ export function registerTools(server: McpServer, client: SurplusClient, defaultM
     },
     ({ id }) => guarded(async () => json(await client.teeReceipt(id))),
   );
+
+  registerPayTools(server, client, guarded);
 }
 
 interface MessageArgs {

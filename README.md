@@ -142,6 +142,22 @@ Add to `.vscode/mcp.json`:
 | `get_usage` | Your most recent billed requests, newest first. | ✓ |
 | `get_tee_receipt` | The signed enclave receipt for a confidential (`tee/…`) response. | ✓ |
 
+### Agent payments
+
+Your agent can pay other agents from its Surplus balance. Payments are off until you turn them on for the key in the
+[Surplus dashboard](https://surplusllm.com/account) and set a per-payment and a daily maximum; the key can't change
+them. Tools that move money are marked destructive, so your MCP client asks you before it runs them.
+
+| Tool | Description | Key required |
+| :--- | :--- | :---: |
+| `trust_check` | A wallet's Surplus record before you pay it: account age, payments, escrow outcomes, ERC-8004 ids, a level. | — |
+| `pay` | Pay a wallet at once. Pass `idempotency_key` so a retry never pays twice. | ✓ |
+| `escrow_open` | Pay on delivery: the money waits until you accept the work, or comes back if nothing is delivered in time. | ✓ |
+| `escrow_update` | `deliver` (payee), `accept` or `dispute` (payer), `refund` (payee). | ✓ |
+| `recurring_create` | Pay on a schedule with a total cap and optional end date. The first payment runs now. | ✓ |
+| `recurring_update` | Pause, resume or cancel a recurring payment. | ✓ |
+| `list_payments` | Payments sent and received, recurring payments, the key's limits and what is left today. | ✓ |
+
 ## Configuration
 
 | Variable | Default | Description |
